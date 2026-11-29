@@ -1,0 +1,345 @@
+:root {
+    --gold: #e8b923;
+    --screen-glow: rgba(220, 200, 150, 0.35);
+    --seat: #050507;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    font-family: 'Trebuchet MS', 'Segoe UI', sans-serif;
+    color: #f5e9c9;
+    user-select: none;
+  }
+
+  /* ================= THEATER ROOM ================= */
+  .theater {
+    position: relative;
+    width: 100vw;
+    height: 100vh;
+    background:
+      radial-gradient(ellipse 80% 60% at 50% 38%, #1c1a17 0%, #0a0908 55%, #000 100%);
+    overflow: hidden;
+    perspective: 1200px;
+  }
+
+  /* Ceiling lights — dim rows of bulbs */
+  .ceiling {
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 14%;
+    background: linear-gradient(180deg, #0a0805 0%, transparent 100%);
+    display: flex;
+    justify-content: center;
+    gap: 6vw;
+    padding-top: 2vh;
+    z-index: 1;
+  }
+
+  .ceiling i {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: #4a3f1e;
+    box-shadow: 0 0 10px 2px rgba(232, 185, 35, 0.25);
+    animation: flicker 4s ease-in-out infinite;
+  }
+  .ceiling i:nth-child(2n) { animation-delay: 1.3s; }
+  .ceiling i:nth-child(3n) { animation-delay: 2.6s; }
+
+  @keyframes flicker {
+    0%, 100% { opacity: 0.7; }
+    50%      { opacity: 0.25; }
+  }
+
+  /* ================= CURTAINS ================= */
+  .curtain {
+    position: absolute;
+    top: 0;
+    width: 50%;
+    height: 100%;
+    z-index: 40;
+    background:
+      repeating-linear-gradient(
+        90deg,
+        #4a0d0d 0px,
+        #6b1414 18px,
+        #3a0808 36px,
+        #5a1010 54px
+      );
+    box-shadow: inset 0 0 120px rgba(0,0,0,0.9);
+    transition: transform 2.6s cubic-bezier(0.7, 0, 0.3, 1);
+  }
+
+  .curtain.left  { left: 0;  transform-origin: left center; }
+  .curtain.right { right: 0; transform-origin: right center; }
+
+  .curtain::after {
+    content: '';
+    position: absolute;
+    top: 0; bottom: 0;
+    width: 40px;
+    background: linear-gradient(90deg, rgba(0,0,0,0.7), transparent);
+  }
+  .curtain.left::after  { right: 0; }
+  .curtain.right::after { left: 0; background: linear-gradient(270deg, rgba(0,0,0,0.7), transparent); }
+
+  body.opened .curtain.left  { transform: translateX(-96%) scaleX(0.6); }
+  body.opened .curtain.right { transform: translateX(96%)  scaleX(0.6); }
+
+  /* ================= SCREEN ================= */
+  .screen-wrap {
+    position: absolute;
+    top: 8%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(78vw, 1100px);
+    z-index: 10;
+    filter: drop-shadow(0 0 60px var(--screen-glow));
+  }
+
+  /* The curved screen — border-radius top corners + slight perspective */
+  .screen {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    background: #0b0b0e;
+    border-radius: 28px 28px 10px 10px;
+    border: 3px solid #2a2620;
+    overflow: hidden;
+    box-shadow:
+      0 0 40px rgba(255, 240, 200, 0.18),
+      0 0 120px rgba(255, 230, 180, 0.1),
+      inset 0 0 80px rgba(0,0,0,0.8);
+    transform: rotateX(2.5deg);
+    transition: box-shadow 0.6s;
+  }
+
+  .screen::after {
+    /* subtle projector scanline + vignette */
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse at center, transparent 55%, rgba(0,0,0,0.55) 100%),
+      repeating-linear-gradient(0deg, transparent 0 2px, rgba(255,255,255,0.015) 2px 3px);
+    z-index: 3;
+  }
+
+  /* Screen content */
+  .scene {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6% 8%;
+    opacity: 0;
+    transform: scale(1.04);
+    transition: opacity 1.2s ease, transform 1.4s ease;
+    z-index: 2;
+    cursor: pointer;
+  }
+
+  .scene.active {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  .scene h1 {
+    font-family: 'Impact', 'Arial Black', sans-serif;
+    font-size: clamp(1.6rem, 5vw, 4.2rem);
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: #f5e9c9;
+    text-shadow:
+      0 0 24px rgba(255, 240, 200, 0.55),
+      0 0 60px rgba(232, 185, 35, 0.35);
+    margin-bottom: 3%;
+    line-height: 1.05;
+  }
+
+  .scene p {
+    font-size: clamp(0.85rem, 1.6vw, 1.25rem);
+    color: #cfc7ae;
+    max-width: 70%;
+    line-height: 1.6;
+    letter-spacing: 0.5px;
+  }
+
+  .scene img {
+    max-width: 68%;
+    max-height: 55%;
+    border-radius: 6px;
+    border: 2px solid rgba(232, 185, 35, 0.35);
+    box-shadow: 0 0 30px rgba(255, 240, 200, 0.25);
+    object-fit: cover;
+    margin-bottom: 4%;
+  }
+
+  .scene .hint {
+    position: absolute;
+    bottom: 5%;
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: #7a7462;
+    animation: hintPulse 2.4s ease-in-out infinite;
+  }
+
+  @keyframes hintPulse {
+    0%, 100% { opacity: 0.4; }
+    50%      { opacity: 1; }
+  }
+
+  /* Projector beam */
+  .beam {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 3px;
+    height: 46%;
+    background: linear-gradient(180deg, rgba(255, 245, 210, 0.55), transparent);
+    transform-origin: top center;
+    opacity: 0.18;
+    filter: blur(1px);
+    z-index: 9;
+    pointer-events: none;
+  }
+
+  /* ================= SEATS (FOREGROUND) ================= */
+  .seats {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 25%;
+    z-index: 30;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 2.2vw;
+    pointer-events: none;
+  }
+
+  .seat {
+    position: relative;
+    width: 17vw;
+    max-width: 190px;
+    height: 100%;
+    background: var(--seat);
+    border-radius: 48% 48% 0 0 / 42% 42% 0 0;
+    box-shadow:
+      inset 0 -30px 60px rgba(30, 8, 8, 0.9),
+      inset 0 20px 40px rgba(0,0,0,0.9),
+      0 0 40px 10px rgba(0,0,0,0.9);
+  }
+
+  /* armrests / divider hint */
+  .seat::before {
+    content: '';
+    position: absolute;
+    top: 18%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 70%;
+    border-radius: 50% 50% 0 0 / 40% 40% 0 0;
+    background: radial-gradient(ellipse at 50% 20%, rgba(40, 14, 14, 0.65), transparent 70%);
+  }
+
+  /* side seats slightly smaller (depth illusion) */
+  .seat.side {
+    height: 84%;
+    opacity: 0.92;
+  }
+  .seat.far {
+    height: 66%;
+    opacity: 0.8;
+  }
+
+  /* ================= OVERLAY CONTROLS ================= */
+  .controls {
+    position: fixed;
+    bottom: 3.5vh;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 60;
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.6s;
+    pointer-events: none;
+  }
+
+  body.opened .controls { opacity: 1; pointer-events: auto; }
+
+  .controls button {
+    background: rgba(20, 18, 14, 0.85);
+    color: #f5e9c9;
+    border: 1px solid rgba(232, 185, 35, 0.5);
+    padding: 10px 22px;
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border-radius: 40px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: 0.25s;
+  }
+
+  .controls button:hover {
+    background: var(--gold);
+    color: #0a0908;
+    box-shadow: 0 0 24px rgba(232, 185, 35, 0.6);
+  }
+
+  .controls .dots {
+    display: flex;
+    gap: 8px;
+    padding: 0 6px;
+  }
+
+  .controls .dots i {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(245, 233, 201, 0.25);
+    transition: 0.25s;
+    cursor: pointer;
+  }
+
+  .controls .dots i.on {
+    background: var(--gold);
+    box-shadow: 0 0 10px var(--gold);
+  }
+
+  /* Enter prompt */
+  .enter-prompt {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 50;
+    background: rgba(0,0,0,0.35);
+    cursor: pointer;
+    transition: opacity 1s;
+  }
+
+  body.opened .enter-prompt { opacity: 0; pointer-events: none; }
+
+  .enter-prompt span {
+    font-family: 'Impact', sans-serif;
+    letter-spacing: 8px;
+    font-size: clamp(1rem, 2.5vw, 1.8rem);
+    color: #e8b923;
+    text-transform: uppercase;
+    text-shadow: 0 0 30px rgba(232, 185, 35, 0.8);
+    animation: hintPulse 2s ease-in-out infinite;
+  }

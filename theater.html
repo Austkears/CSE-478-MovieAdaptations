@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="theater.css" rel="stylesheet">
+<title>Starlight Cinema — You're in the Theater</title>
+</head>
+<body>
+
+<div class="theater">
+
+  <!-- dim ceiling bulbs -->
+  <div class="ceiling">
+    <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+  </div>
+
+  <!-- projector beam -->
+  <div class="beam"></div>
+
+  <!-- THE SCREEN -->
+  <div class="screen-wrap">
+    <div class="screen" id="screen">
+
+      <!-- Scene 1 -->
+      <div class="scene active" data-scene="0">
+        <h1>Cinema View</h1>
+        <p>This is the test.</p>
+        <div class="hint">Click the screen to continue</div>
+      </div>
+
+      <!-- Scene 2 (with image) -->
+      <div class="scene" data-scene="1">
+        <img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=900&q=70"
+             alt="Cinema seats and screen">
+        <h1>Its got image support too</h1>
+        <p>How is it?.</p>
+        <div class="hint">Click to restart</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOREGROUND SEATS -->
+  <div class="seats">
+    <div class="seat far"></div>
+    <div class="seat side"></div>
+    <div class="seat"></div>
+    <div class="seat"></div>
+    <div class="seat"></div>
+    <div class="seat side"></div>
+    <div class="seat far"></div>
+  </div>
+</div>
+
+<!-- CURTAINS -->
+<div class="curtain left"></div>
+<div class="curtain right"></div>
+
+<!-- START PROMPT -->
+<div class="enter-prompt" id="enterPrompt">
+  <span>Open the Curtains</span>
+</div>
+
+<!-- CONTROLS -->
+<div class="controls">
+  <button id="prevBtn">◀ Prev</button>
+  <div class="dots" id="dots"></div>
+  <button id="nextBtn">Next ▶</button>
+</div>
+
+<script src="theater.js"></script>
+
+</body>
+</html>
