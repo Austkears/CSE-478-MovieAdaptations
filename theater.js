@@ -8,6 +8,33 @@ const nextBtn     = document.getElementById('nextBtn');
 let current = 0;
 let opened  = false;
 
+let _audioCtx;
+function projectorClick() {
+  try {
+    _audioCtx = _audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+    const t = _audioCtx.currentTime;
+
+    // mechanical clack: short filtered noise burst
+    const noise = _audioCtx.createBuffer(1, _audioCtx.sampleRate * 0.03, _audioCtx.sampleRate);
+    const data = noise.getChannelData(0);
+    for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length);
+    const src = _audioCtx.createBufferSource();
+    src.buffer = noise;
+
+    const hp = _audioCtx.createBiquadFilter();
+    hp.type = 'highpass';
+    hp.frequency.value = 1200;
+
+    const gain = _audioCtx.createGain();
+    gain.gain.setValueAtTime(0.25, t);
+    gain.gain.exponentialRampToValueAtTime(0.001, t + 0.05);
+
+    src.connect(hp).connect(gain).connect(_audioCtx.destination);
+    src.start(t);
+    src.stop(t + 0.05);
+  } catch (_) { /* audio not available, ignore */ }
+}
+
 // Build dots
 scenes.forEach((_, i) => {
   const dot = document.createElement('i');
@@ -22,6 +49,7 @@ const dots = [...dotsWrap.children];
 
 function goTo(index) {
   if (index === current) return;
+  projectorClick();
   scenes[current].classList.remove('active');
   dots[current].classList.remove('on');
 

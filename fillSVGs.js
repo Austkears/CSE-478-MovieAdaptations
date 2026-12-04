@@ -1,4 +1,17 @@
-var svg1 = d3.select('#scene1');
+var svg1 = d3.select('#svg1');
+var svg2 = d3.select('#svg2');
+var svg3 = d3.select('#svg3');
+var svg4 = d3.select('#svg4');
+var svg5 = d3.select('#svg5');
+
+
+const svgEl = svg1.node();
+const [, , vbWidth, vbHeight] = svgEl.getAttribute('viewBox').split(/\s+/).map(Number);
+
+const margin = { top: 10, right: 10, bottom: 20, left: 40 };
+const width  = vbWidth  - margin.left - margin.right;   // 400 - 60 = 340
+const height = vbHeight - margin.top  - margin.bottom;  // 200 - 50 = 150
+
 
 const radius = 75;
 
@@ -8,8 +21,17 @@ const toolTip = d3.select("body").append("div")
   .style("pointer-events", "none")
   .style("opacity", 0);
 
-//Pie chart with mouse hover effects
+
+//Fill in the scenes
 d3.csv('dataset.csv').then(data => {
+    pieChartFun(data);
+    timeLineFun(data);
+    genreBarFun(data);
+    boxPlotFun(data);
+});
+
+//Pie chart with mouse hover effects
+function pieChartFun(data) {
     const scaffold = [
         { basedOn: "TRUE", count: 0 },
         { basedOn: "FALSE", count: 0 },
@@ -72,14 +94,14 @@ d3.csv('dataset.csv').then(data => {
 
             toolTip.transition().duration(200).style("opacity", 0.8);
             toolTip
-                .style("left", event.pageX + "px")
-                .style("top", (event.pageY - 30) + "px")
+                .style("left", (event.pageX - 5) + "px")
+                .style("top", (event.pageY - 50) + "px")
                 .html(`Based On: <b>${d.data.basedOn}</b><br>Count: ${d.data.count}`);
         })
         .on("mousemove", (event) => {
             toolTip
-                .style("left", event.pageX + "px")
-                .style("top", (event.pageY - 30) + "px");
+                .style("left", (event.pageX - 5) + "px")
+                .style("top", (event.pageY - 40) + "px");
         })
         .on("mouseout", function (event, d) {
             const p = d3.select(this);
@@ -92,18 +114,10 @@ d3.csv('dataset.csv').then(data => {
                 .attr("stroke-width", 2);
             toolTip.transition().duration(200).style("opacity", 0);
         });
-});
+}
 
-var svg2 = d3.select('#scene2');
-
-const svgEl = d3.select('#scene2').node();
-const [, , vbWidth, vbHeight] = svgEl.getAttribute('viewBox').split(/\s+/).map(Number);
-
-const margin = { top: 10, right: 10, bottom: 20, left: 40 };
-const width  = vbWidth  - margin.left - margin.right;   // 400 - 60 = 340
-const height = vbHeight - margin.top  - margin.bottom;  // 200 - 50 = 150
-
-d3.csv('dataset.csv').then(data => {
+//Timeline
+function timeLineFun(data) {
   const svg = svg2.append('g')
     .attr("transform", `translate(${margin.left}, ${margin.top})`);
 
@@ -201,8 +215,8 @@ d3.csv('dataset.csv').then(data => {
       d3.select(this).attr("r", 6);
       toolTip.transition().duration(200).style("opacity", 0.8);
       toolTip
-          .style("left", (event.pageX) + "px")
-          .style("top", (event.pageY - 30) + "px")
+          .style("left", (event.pageX - 5) + "px")
+          .style("top", (event.pageY - 60) + "px")
           .html(`
             Year: <b>${d.data.year}</b><br>
             Based on:
@@ -217,12 +231,10 @@ d3.csv('dataset.csv').then(data => {
       d3.select(this).attr("r", 2);
       toolTip.transition().duration(200).style("opacity", 0);
     });
+}
 
-});
-     
-var svg3 = d3.select('#scene3');
 //Genre Bar Graph
-d3.csv('dataset.csv').then(data => {
+function genreBarFun(data) {
   const margin = { top: 10, right: 10, bottom: 60, left: 40 };
   const width  = vbWidth  - margin.left - margin.right;   
   const height = vbHeight - margin.top  - margin.bottom; 
@@ -328,15 +340,15 @@ d3.csv('dataset.csv').then(data => {
 
         toolTip.transition().duration(200).style("opacity", 0.8);
         toolTip
-            .style("left", event.pageX + "px")
-            .style("top", (event.pageY - 30) + "px")
+            .style("left", (event.pageX - 5) + "px")
+            .style("top", (event.pageY - 40) + "px")
             .html(`<b>${d.data.genre}</b><br>
                 <b>${d.key.replace("percent","")}:</b> ${d.data[d.key].toFixed(1)}% (${d.key === "percentTRUE" ? d.data.TRUE : d.data.FALSE} films)`);
     })
     .on("mousemove", (event) => {
         toolTip
-            .style("left", event.pageX + "px")
-            .style("top", (event.pageY - 30) + "px");
+            .style("left", (event.pageX - 5) + "px")
+            .style("top", (event.pageY - 40) + "px");
     })
     .on("mouseout", function (event, d) {
         const p = d3.select(this);
@@ -354,11 +366,10 @@ d3.csv('dataset.csv').then(data => {
     .attr("y", d => y(d[1]))
     .attr("height", d => y(d[0]) - y(d[1]))
     .attr("width", x.bandwidth());
-});
+}
 
-var svg4 = d3.select('#scene4');
 //Box Plot
-d3.csv('dataset.csv').then(data => {
+function boxPlotFun(data) {
   const margin = { top: 10, right: 100, bottom: 40, left: 100 };
   const width  = vbWidth  - margin.left - margin.right;   
   const height = vbHeight - margin.top  - margin.bottom; 
@@ -482,14 +493,14 @@ d3.csv('dataset.csv').then(data => {
     d3.select(this).attr("stroke-width", 2);
     toolTip.transition().duration(200).style("opacity", 0.8);
     toolTip
-      .style("left", event.pageX + "px")
-      .style("top",  (event.pageY - 30) + "px")
+      .style("left", (event.pageX - 5) + "px")
+      .style("top", (event.pageY - 30) + "px")
       .html(`<b>Min:</b> ${fmtMoney(d.whiskerLo)}`);
   })
   .on("mousemove", function (event) {
     toolTip
-      .style("left", event.pageX + "px")
-      .style("top",  (event.pageY - 30) + "px");
+      .style("left", (event.pageX - 5) + "px")
+      .style("top", (event.pageY - 30) + "px")
   })
   .on("mouseout", function () {
     d3.select(this).attr("stroke-width", 1);
@@ -506,14 +517,14 @@ d3.csv('dataset.csv').then(data => {
         d3.select(this).attr("stroke-width", 2);
         toolTip.transition().duration(200).style("opacity", 0.8);
         toolTip
-        .style("left", event.pageX + "px")
-        .style("top",  (event.pageY - 30) + "px")
+        .style("left", (event.pageX - 5) + "px")
+        .style("top", (event.pageY - 30) + "px")
         .html(`<b>Max:</b> ${fmtMoney(d.whiskerHi)}`);
     })
     .on("mousemove", function (event) {
         toolTip
-        .style("left", event.pageX + "px")
-        .style("top",  (event.pageY - 30) + "px");
+        .style("left", (event.pageX - 5) + "px")
+        .style("top", (event.pageY - 30) + "px");
     })
     .on("mouseout", function () {
         d3.select(this).attr("stroke-width", 1);
@@ -535,8 +546,8 @@ d3.csv('dataset.csv').then(data => {
         d3.select(this).attr("stroke-width", 2);
         toolTip.transition().duration(200).style("opacity", 0.8);
         toolTip
-        .style("left", event.pageX + "px")
-        .style("top",  (event.pageY - 30) + "px")
+        .style("left", (event.pageX - 5) + "px")
+        .style("top", (event.pageY - 60) + "px")
         .html(`
             <b>Q3:</b> ${fmtMoney(d.q3)}<br>
             <b>Median:</b> ${fmtMoney(d.med)}<br>
@@ -545,8 +556,8 @@ d3.csv('dataset.csv').then(data => {
     })
     .on("mousemove", function (event) {
         toolTip
-        .style("left", event.pageX + "px")
-        .style("top",  (event.pageY - 30) + "px");
+        .style("left", (event.pageX - 5) + "px")
+        .style("top", (event.pageY - 60) + "px");
     })
     .on("mouseout", function () {
         d3.select(this).attr("stroke-width", 1);
@@ -559,5 +570,204 @@ d3.csv('dataset.csv').then(data => {
     .attr("y1", d => y(d.med)).attr("y2", d => y(d.med))
     .attr("stroke", "#ffbb00")
     .attr("stroke-width", 2);
+}
 
+
+let arrow, movieLength, infoImg, infoGroups, gPoster; // for the spinning arrow, poster, and info 
+//Spinner
+d3.csv('Posters.csv').then(data => {
+    const scaffold = [
+        { basedOn: "TRUE", count: 0 },
+        { basedOn: "FALSE", count: 0 },
+    ];
+
+    const color = d3.scaleOrdinal().range(["#1ae442", "#b83737"]);
+
+    const counts = d3.rollup(data, v => v.length, d => d.Original === "TRUE" ? "FALSE" : "TRUE");
+
+    // Merge into scaffold so both slices always exist
+    const dataValues = scaffold.map(s => ({
+        ...s,
+        count: counts.get(s.basedOn) ?? 0,
+    }));
+    console.log(dataValues);
+    
+    const pie = d3.pie().value(d => d.count).sort(null);
+    const pieData = pie(dataValues);
+
+    const arc = d3.arc()
+        .innerRadius(0)
+        .outerRadius(radius);
+
+
+    const margin = { top: 100, right: 0, bottom: 0, left: radius };
+    const width  = vbWidth  - margin.left - margin.right;   
+    const height = vbHeight - margin.top  - margin.bottom; 
+    
+    gPoster = svg5.append("g")
+        .attr("class", "pie-group")
+        .attr("transform", `translate(${margin.left}, ${margin.top})`);  // ← the center of your 400×200 viewBox
+
+    gPoster.selectAll("path")
+        .data(pieData)
+        .enter()
+        .append("path")
+        .attr('class', function (d) { return `pie${d.data.basedOn}2` })
+        .attr("stroke", "black")
+        .attr("stroke-width", 1)
+        .attr("d", arc)
+        .attr("fill", (d, i) => color(i))
+        .style("pointer-events", "none");
+
+    arrow = gPoster.append("g")
+    .attr("class", "pie-arrow")
+    .attr("pointer-events", "none")
+    .attr("transform", "translate(0, 0)");   // pivot at pie center; rotate below
+
+    // shaft: from center (0,0) to tip (0,-3r/4)
+    arrow.append("line")
+    .attr("x1", 0).attr("x2", 0)
+    .attr("y1", 0).attr("y2", -3 * radius / 4)
+    .attr("stroke", "black")
+    .attr("stroke-width", 2);
+
+    // head at the tip
+    arrow.append("path")
+    .attr("d", d3.symbol().type(d3.symbolTriangle).size(100)())
+    .attr("fill", "black")
+    .attr("transform", `translate(0, ${-3 * radius / 4})`);
+
+    // two invisible dots on circumference to spin properly
+    arrow.append("circle")
+    .attr("r", .01)
+    .attr("cx", 0).attr("cy", 0)
+    .attr("transform", `translate(0, ${radius})`)
+    .attr("opacity", 0);
+
+    arrow.append("circle")
+    .attr("r", .01)
+    .attr("cx", 0).attr("cy", 0)
+    .attr("transform", `translate(0, ${-radius})`)
+    .attr("opacity", 0);
+
+    // Pivot dot for looks
+    arrow.append("circle")
+    .attr("r", 2)
+    .attr("cx", 0).attr("cy", 0)
+    .attr("fill", "#0b0b0e")
+    .attr("transform", `translate(0, 0)`);
+
+    movieLength = data.length;
+
+
+    const gap = 30;             // space between pie edge and image
+    const imgW = 94.5;            // your image size
+    const imgH = 140;
+
+    infoImg = gPoster.append("image")
+        .attr("class", "pie-image")
+        .attr("href", "Untitled.png")
+        .attr("x", radius + gap)
+        .attr("y", -imgH / 2)
+        .attr("width", imgW)
+        .attr("height", imgH)
+        .attr("preserveAspectRatio", "xMidYMid meet")
+        .style("pointer-events", "none");
+
+    // --- info text block ---
+    const blockX = radius + gap + imgW + 12;
+    const lineH  = 16;
+    const blockTop = -imgH / 3;
+
+    const infoLines = [
+        { label: "Title:",    key: "title" },
+        { label: "Genre:",    key: "genres" },
+        { label: "Released:", key: "year" },
+        { label: "Rating:", key: "rate"}
+    ];
+
+    infoGroups = gPoster.selectAll("g.info-line")
+        .data(infoLines)
+        .join("g")
+        .attr("class", "info-line")
+        .attr("transform", (d, i) => `translate(${blockX}, ${blockTop + i * lineH})`);
+
+    infoGroups.append("text")
+        .attr("class", "info-label")
+        .style("font", "8px system-ui, sans-serif")
+        .style("fill", "#f5e9c9")
+        .style("font-weight", "600")
+        .style("pointer-events", "none")
+        .text(d => d.label + " ");
+
+    infoGroups.append("text")
+        .attr("class", "info-value")
+        .attr("dx", d => d.label.length * 4.25 )   // rough label-width offset
+        .style("font", "8px system-ui, sans-serif")
+        .style("pointer-events", "none")
+        .style("fill", "#f5e9c9");
+});
+
+//Change the movie poster and the details
+function renderMovie(movie) {
+  d3.csv('Posters.csv').then(data => {
+    const row = data.find(d => +d.id === movie);
+    if (!row) { console.log("no row with id 3"); return; }
+    const posterUrl = row.Link ? `https://image.tmdb.org/t/p/original/${row.Link}` : "Untitled.png";
+    gPoster.selectAll(".pie-image, .info-value")
+      .transition().duration(4000).style("opacity", 0)
+      .on("end", () => {
+            // text values
+            const values = {
+                title:  row.title    ?? "—",
+                genres: row.genres ? row.genres.split(',').slice(0, 2).map(g => g.trim()).join(', ') : "—",
+                year:   row.release_date     ?? "—",
+                rate:   Number.isFinite ? (+row.vote_average).toFixed(2): "—",
+            };
+
+            const img = new Image();
+            img.onload = () => {
+                infoGroups.select("text.info-value").text(d => values[d.key]);
+                infoImg.attr("href", posterUrl);
+                gPoster.selectAll(".pie-image, .info-value")
+                    .transition().duration(1000).style("opacity", 1);
+            };
+            img.onerror = () => {
+                // fallback if the URL 404s
+                infoGroups.select("text.info-value").text(d => values[d.key]);
+                infoImg.attr("href", "Untitled.png");
+                gPoster.selectAll(".pie-image, .info-value")
+                    .transition().duration(1000).style("opacity", 1);
+            };
+            img.src = posterUrl;
+       });
+  });
+}
+
+
+//get random number from 1 to max
+function getRandomInt(max) {
+  return Math.floor(Math.random() * max + 1);
+}
+const spinBtn = d3.select("#spin-arrow-btn");
+
+let currentAngle = 0;
+//When spin is clicked, spin the spinner and change out the poster and info
+spinBtn.on("click", (event) => {
+  event.stopPropagation();
+  event.preventDefault();
+  spinBtn.property("disabled", true);
+  const currMovie = getRandomInt(movieLength);
+  renderMovie(currMovie);
+  const spinAmount = (((currMovie / movieLength * 360) - currentAngle + 360) % 360) + 360 * (getRandomInt(8) + 2);
+  arrow
+    .transition()
+    .duration(5000)
+    .ease(d3.easeCubicOut)
+    .attrTween("transform", () => t => `rotate(${currentAngle + t * spinAmount})`)
+    .on("end", () => {
+      currentAngle = (currentAngle + spinAmount) % 360;
+      arrow.attr("transform", `rotate(${currentAngle})`);
+      spinBtn.property("disabled", false);
+    });;
 });
