@@ -1,6 +1,9 @@
 # CSE-478-MovieAdaptations
 Repo for Data Visualization class project
 
+# To run project
+Run theater.html for the project.
+
 Dataset- https://www.kaggle.com/datasets/asaniczka/tmdb-movies-dataset-2023-930k-movies
 
 
