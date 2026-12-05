@@ -146,15 +146,24 @@
     cursor: pointer;
     pointer-events: none;
   }
-
+  
   .scene.active {
     opacity: 1;
     transform: scale(1);
     pointer-events: auto; 
   }
+
+  .scene svg circle,
+  .scene svg rect,
+  .scene svg path, 
+  .scene svg line {
+    pointer-events: none;
+  }
   
   .scene.active svg circle,
-  .scene.active svg rect {
+  .scene.active svg rect,
+  .scene.active svg path, 
+  .scene.active svg line {
     pointer-events: auto;
   }
 
@@ -175,10 +184,17 @@
     font-size: clamp(0.85rem, 1.6vw, 1.25rem);
     color: #cfc7ae;
     max-width: 70%;
-    line-height: 1.6;
+    line-height: 1;
     letter-spacing: 0.5px;
   }
 
+  .scene h2 {
+    font-size: 0.72rem;
+    letter-spacing: 3px;
+    color: #7a7462;
+    line-height: 1.55;
+  }
+  
   .scene svg {
     /* Fill the scene but respect aspect ratio */
     display: block;
@@ -198,11 +214,6 @@
     color: #f5e9c8;
     filter: drop-shadow(0 0 12px rgba(255, 240, 200, 0.35));
     opacity: 0.95;
-  }
-
-  /* Re-enable pointer events on the pie slices so hover/click work */
-  .scene svg path {
-    pointer-events: auto;
   }
 
   .pieTRUE, .pieFALSE {
@@ -424,3 +435,197 @@
     opacity: 0.4;
     cursor: default;
   }
+
+/* ================= SILENT FILM INTERTITLE ================= */
+.scene.intertitle {
+  /* the card itself: warm black, not pure black */
+  background:
+    radial-gradient(ellipse at center, #14110d 0%, #0a0908 60%, #000 100%);
+  color: #f1e6c8;
+  padding: 8% 10%;
+  /* kill the scene's default scale-in for this one? no — keep it, it fits */
+}
+
+/* film grain + vignette overlay */
+.scene.intertitle::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 45%, rgba(0,0,0,0.85) 100%),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.025) 0px,
+      rgba(255,255,255,0.025) 1px,
+      transparent 1px,
+      transparent 3px
+    );
+  z-index: 1;
+  animation: grainShift 0.9s steps(3) infinite;
+}
+
+@keyframes grainShift {
+  0%   { transform: translate(0, 0); }
+  33%  { transform: translate(-1px, 1px); }
+  66%  { transform: translate(1px, -1px); }
+  100% { transform: translate(0, 0); }
+}
+
+/* flicker — very subtle, like an old projector */
+.scene.intertitle::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(255, 245, 210, 0.02);
+  z-index: 2;
+  animation: intertitleFlicker 5s ease-in-out infinite;
+}
+
+@keyframes intertitleFlicker {
+  0%, 100% { opacity: 0.02; }
+  47%      { opacity: 0.06; }
+  48%      { opacity: 0.01; }
+  60%      { opacity: 0.04; }
+}
+
+/* decorative double border, drawn INSIDE the card */
+.intertitle-frame {
+  text-align: center;
+  position: relative;
+  z-index: 3;
+  padding: 5% 6%;
+  margin: 0 auto;
+  border: 2px solid rgba(241, 230, 200, 0.35);
+  outline: 1px solid rgba(241, 230, 200, 0.18);
+  outline-offset: 6px;
+  max-width: 82%;
+}
+
+/* corner flourishes */
+.intertitle-frame::before,
+.intertitle-frame::after {
+  content: '⚜';
+  position: absolute;
+  color: rgba(241, 230, 200, 0.55);
+  font-size: 2rem;
+  line-height: 1;
+}
+.intertitle-frame::before { top: -0.9em; left: 50%; transform: translateX(-50%); }
+.intertitle-frame::after  { bottom: -0.9em; left: 50%; transform: translateX(-50%); }
+
+/* the text itself */
+.scene.intertitle h1 {
+  font-family: 'Playfair Display', 'Didot', 'Georgia', serif;
+  font-weight: 700;
+  font-style: italic;
+  font-size: clamp(1.3rem, 3.6vw, 2.8rem);
+  letter-spacing: 2px;
+  line-height: 1.15;
+  color: #f1e6c8;
+  text-transform: none;          /* intertitles are mixed case, not all caps */
+  text-shadow:
+    0 0 1px rgba(0,0,0,0.8),
+    0 0 18px rgba(255, 240, 200, 0.25),
+    0 0 40px rgba(232, 185, 35, 0.15);
+  margin-bottom: 1.2em;
+}
+
+.scene.intertitle p {
+  font-family: 'Georgia', 'Times New Roman', serif;
+  font-style: italic;
+  font-size: clamp(0.8rem, 1.4vw, 1.05rem);
+  letter-spacing: 1.5px;
+  color: #d9cfb2;
+  max-width: 90%;
+  line-height: 1.7;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+.scene.intertitle.active {
+  animation: projectIn 1.8s ease-out;
+}
+@keyframes projectIn {
+  0%   { opacity: 0; filter: brightness(3); }
+  30%  { opacity: 0.6; filter: brightness(1.4); }
+  45%  { opacity: 0.3; }
+  60%  { opacity: 1; filter: brightness(1.1); }
+  75%  { opacity: 0.85; }
+  100% { opacity: 1; filter: brightness(1); }
+}
+
+/* Split THIS scene into two halves */
+.scene[data-scene="1"] {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* 50/50 split */
+  gap: 0px;
+  align-items: start;
+}
+
+/* Left column */
+.scene[data-scene="1"] .scene-text {
+  font-size: clamp(0.85rem, 1.6vw, 1.25rem);
+  justify-self: center;  /* center the box in the grid */
+  text-align: center;    /* center text inside */
+  color: #cfc7ae;
+  max-width: 100%; 
+  line-height: 1.6;
+  letter-spacing: 0.5px;
+}
+
+/* Right column: stack images, align right */
+.scene[data-scene="1"] .scene-images {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0px;
+}
+
+/* Image sizing (only in this scene) */
+.scene[data-scene="1"] .scene-images img {
+  width: 100%;
+  max-width: 400px;
+  height: auto;
+  max-height: 210px;
+  display: block;
+}
+
+.scene[data-scene="1"] h1 {
+  font-family: 'Impact', 'Arial Black', sans-serif;
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  letter-spacing: 5px;
+  text-transform: uppercase;
+  color: #f5e9c9;
+  text-shadow:
+    0 0 24px rgba(255, 240, 200, 0.55),
+    0 0 60px rgba(232, 185, 35, 0.35);
+  line-height: 1.05;
+  margin: 0 0 3% 0;
+
+  grid-column: 1 / -1;   /* span both columns */
+  justify-self: center;  /* center the box in the grid */
+  text-align: center;    /* center text inside */
+  width: 100%;           /* full width so centering is true */
+}
+
+.scene[data-scene="1"] p {
+  max-width: 100%; /* Overrides the 70% global limit */
+  margin-left: auto; /* Pushes text to the right */
+  margin-right: 0;
+  text-align: center; /* Or center, depending on preference */
+}
+
+.scene[data-scene="1"] .hint {
+  grid-column: 1 / -1;      /* span both columns */
+  justify-self: center;     /* center the hint box itself (grid) */
+  text-align: center;       /* center text inside */
+  width: 100%;              /* full width so centering is visually true */
+  position: static;         /* kill any absolute positioning from global CSS */
+  left: auto;
+  right: auto;
+  transform: none;          /* kill any translateX centering */
+  margin-top: 16px;
+}

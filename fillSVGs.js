@@ -81,6 +81,7 @@ function pieChartFun(data) {
         .attr("stroke", "black")
         .attr("stroke-width", 2)
         .attr("d", arc)
+        .attr("data-interactive", "true")
         .attr("fill", (d, i) => color(i))
         .on("mouseover", function (event, d) {
             const p = d3.select(this);
@@ -96,7 +97,7 @@ function pieChartFun(data) {
             toolTip
                 .style("left", (event.pageX - 5) + "px")
                 .style("top", (event.pageY - 50) + "px")
-                .html(`Based On: <b>${d.data.basedOn}</b><br>Count: ${d.data.count}`);
+                .html(`<b>${d.data.basedOn === "TRUE" ? "Movie Based On Work" : "Original Movie"}</b><br>Count: ${d.data.count}`);
         })
         .on("mousemove", (event) => {
             toolTip
@@ -219,7 +220,7 @@ function timeLineFun(data) {
           .style("top", (event.pageY - 60) + "px")
           .html(`
             Year: <b>${d.data.year}</b><br>
-            Based on:
+            Based on Work:
             <b>${d.data["TRUE"]}</b> movies
             (${d.data["percentTRUE"].toFixed(1)}%)</b><br>
             ${"Original"}:
@@ -238,7 +239,7 @@ function genreBarFun(data) {
   const margin = { top: 10, right: 10, bottom: 60, left: 40 };
   const width  = vbWidth  - margin.left - margin.right;   
   const height = vbHeight - margin.top  - margin.bottom; 
-  svg = svg3.append('g')
+  const svg = svg3.append('g')
     .attr("transform", `translate(${margin.left}, ${margin.top})`);
 
   data.forEach(d => {
@@ -343,7 +344,7 @@ function genreBarFun(data) {
             .style("left", (event.pageX - 5) + "px")
             .style("top", (event.pageY - 40) + "px")
             .html(`<b>${d.data.genre}</b><br>
-                <b>${d.key.replace("percent","")}:</b> ${d.data[d.key].toFixed(1)}% (${d.key === "percentTRUE" ? d.data.TRUE : d.data.FALSE} films)`);
+                <b>${d.key.replace("percent","") === "TRUE" ? "Based On Work" : "Original"}:</b> ${d.data[d.key].toFixed(1)}% (${d.key === "percentTRUE" ? d.data.TRUE : d.data.FALSE} films)`);
     })
     .on("mousemove", (event) => {
         toolTip
@@ -373,7 +374,7 @@ function boxPlotFun(data) {
   const margin = { top: 10, right: 100, bottom: 40, left: 100 };
   const width  = vbWidth  - margin.left - margin.right;   
   const height = vbHeight - margin.top  - margin.bottom; 
-  svg = svg4.append('g')
+  const svg = svg4.append('g')
     .attr("transform", `translate(${margin.left}, ${margin.top})`);
 
   const color = d3.scaleOrdinal().range(["#b83737","#1ae442"]);
@@ -450,7 +451,7 @@ function boxPlotFun(data) {
   // --- 5. Axes ---
   svg.append("g")
     .attr("transform", `translate(0, ${height})`)
-    .call(d3.axisBottom(x).tickFormat(d => d === "TRUE" ? "Based On" : "Original"));
+    .call(d3.axisBottom(x).tickFormat(d => d === "TRUE" ? "Based on Work" : "Original"));
 
   svg.append("g")
     .call(d3.axisLeft(y).tickFormat(fmtMoney));
@@ -488,9 +489,9 @@ function boxPlotFun(data) {
   .attr("stroke", "#f5e9c9")
   .style("pointer-events", "stroke")
   .style("cursor", "pointer")
-  .attr("stroke-width", 1)
+  .attr("stroke-width", 2)
   .on("mouseover", function (event, d) {
-    d3.select(this).attr("stroke-width", 2);
+    d3.select(this).attr("stroke-width", 3);
     toolTip.transition().duration(200).style("opacity", 0.8);
     toolTip
       .style("left", (event.pageX - 5) + "px")
@@ -503,7 +504,7 @@ function boxPlotFun(data) {
       .style("top", (event.pageY - 30) + "px")
   })
   .on("mouseout", function () {
-    d3.select(this).attr("stroke-width", 1);
+    d3.select(this).attr("stroke-width", 2);
     toolTip.transition().duration(200).style("opacity", 0);
   });
   box.append("line")
@@ -512,9 +513,9 @@ function boxPlotFun(data) {
     .attr("stroke", "#f5e9c9")
     .style("pointer-events", "stroke")
     .style("cursor", "pointer")
-    .attr("stroke-width", 1)
+    .attr("stroke-width", 2)
     .on("mouseover", function (event, d) {
-        d3.select(this).attr("stroke-width", 2);
+        d3.select(this).attr("stroke-width", 3);
         toolTip.transition().duration(200).style("opacity", 0.8);
         toolTip
         .style("left", (event.pageX - 5) + "px")
@@ -527,7 +528,7 @@ function boxPlotFun(data) {
         .style("top", (event.pageY - 30) + "px");
     })
     .on("mouseout", function () {
-        d3.select(this).attr("stroke-width", 1);
+        d3.select(this).attr("stroke-width", 2);
         toolTip.transition().duration(200).style("opacity", 0);
     });
 
@@ -539,7 +540,6 @@ function boxPlotFun(data) {
     .attr("fill", d => color(d.flag))
     .attr("fill-opacity", 0.5)
     .attr("stroke", "#f5e9c9")
-    .style("pointer-events", "all")
     .style("cursor", "pointer")
     .attr("stroke-width", 1)
     .on("mouseover", function (event, d) {
@@ -771,3 +771,4 @@ spinBtn.on("click", (event) => {
       spinBtn.property("disabled", false);
     });;
 });
+

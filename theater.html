@@ -5,9 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <script src="https://d3js.org/d3.v7.min.js"></script>
     
-    <title>Starlight Cinema — You're in the Theater</title>
+    <title>Unoriginal Movies - What ever happened to original movies?</title>
 
     <link href="theater.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
   </head>
 <body>
 
@@ -24,34 +25,160 @@
   <!-- THE SCREEN -->
   <div class="screen-wrap">
     <div class="screen" id="screen">
-      <!-- Scene 1 -->
-      <div class="scene active" data-scene="0">
+
+      <!-- Title Page -->
+      <div class="scene intertitle active" data-scene="0">
+        <div class="intertitle-frame">
+          <h1>What ever happened to original movies?</h1>
+          <p>By: Austin Kearsley, Nick Zeng, Connor Ford, Saif Thabit</p>
+        </div>
+        <div class="hint">Click the screen to start or use arrow keys to navigate</div>
+      </div>
+
+      <!-- Define Movies -->
+      <div class="scene" data-scene="0">
+        <h1>Define Original Movies</h1>
+          <p>Let us define what is meant by an "Orignal Movie"</p>
+          <p>-</p>
+          <p>Original Movies are movies not based on some already existing work including but not limited to novels, games, comics, or other movies.</p>
+          <p></p>
+        <div class="hint">Click the screen to continue</div>
+      </div>
+
+      <!-- Showing Proof Page -->
+      <div class="scene intertitle" data-scene="1">
+        <h1>People's View</h1>
+
+        <div class="scene-text">
+          <p>There's been a sentiment brewing that movies are becoming less original. Arugements are that more movies are based on some source material or are a sequel in someway. The articles to the right are examples of this feeling and idea.</p>
+          <br>
+          <p>This story will look at movies, realeased in theaters, over a century to determine why people feel movies are less original and if there is any truth to that.</p>
+          <br>
+          <p>We should first compare the amount of original movies to ones based on works.</p>
+        </div>
+
+        <div class="scene-images">
+          <img src="articleImages/article1.png" alt="https://www.newsrecord.org/opinion/opinion-movie-sequels-and-remakes-are-overdone/article_2de6c552-dd91-11ef-8baa-3b6383ce8180.html" style="width: 600px; height: auto; display: block; margin-left: auto; margin-right: 0;">
+          <img src="articleImages/article2.png" alt="https://theridernews.com/31177-2/" style="width: 600px; height: auto; display: block; margin-left: auto; margin-right: 0;">
+          <img src="articleImages/article3.png" alt="https://www.theguardian.com/news/ng-interactive/2025/jul/06/reboots-and-remakes-why-is-hollywood-stuck-on-repeat" style="width: 600px; height: auto; display: block; margin-left: auto; margin-right: 0;">
+        </div>
+        <div class="hint">Click the screen to continue</div>
+      </div>
+
+      <!-- Pie Chart -->
+      <div class="scene" data-scene="0">
+        <p>Distribution of Original and Unoriginal Films</p>
         <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="svg1"></svg>
+        <div class="hint">Hover over the chart to see more, Click to progress</div>
+      </div>
+      
+
+      <!-- Pie Analysis -->
+      <div class="scene intertitle" data-scene="0">
+        <div class="intertitle-frame">
+          <h1>Oh... That shows more Orignal movies</h1>
+          <p>
+            So out of all the movies, there are more original movies. That's opposite of what we'd expect given people's opinion... 
+            <br><br> 
+            ...But the sentiment is that the unoriginal movie boom is a recent development, so time should play a factor. Lets view the change over time then!</p>
+        </div>
         <div class="hint">Click the screen to continue</div>
       </div>
 
-      <!-- Scene 2 -->
-      <div class="scene" data-scene="1">
+      <!-- Timeline -->
+      <div class="scene" data-scene="0">
+        <p>Distribution of Original and Unoriginal Films over Years</p>
         <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="svg2"></svg>
+        <div class="hint">Hover over the dots to see details, Click to progress</div>
+      </div>
+
+      <!-- Timeline Analysis -->
+      <div class="scene intertitle" data-scene="0">
+        <div class="intertitle-frame">
+          <h1>That's closer to proof</h1>
+          <p>
+            Around 2015, there has been an increase in movies based on existing works comapared to original movies. The problem is that it still shows that a minority of movies are unoriginal which does not align with the sentiment.
+            Even 1932 has about the same distribution as 2023, so the amount right now is not out of the norm.
+            <br> 
+            Maybe a pattern across the types of films will help determine the apparent disconnect between sentiment and reality. Let's look at how this distribution shifts when we break it down by genre.
+          </p>
+        </div>
+        <p>-</p>
         <div class="hint">Click the screen to continue</div>
       </div>
 
-      <!-- Scene 3 -->
-      <div class="scene" data-scene="2">
+      <!-- Genre Bar Graph -->
+      <div class="scene" data-scene="0">
+        <p>Distribution of Original and Unoriginal Films based on Genre</p>
         <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="svg3"></svg>
+        <div class="hint">Hover over the bars to see details, Click to progress</div>
+      </div>
+
+      <!-- Genre Bar Analysis -->
+      <div class="scene intertitle" data-scene="0">
+        <div class="intertitle-frame">
+          <h1>So genre matters, What now?</h1>
+          <p>
+            It's clear that certain genres have a higher likelyhood to be unoriginal. But there isn't much connection between the unoriginal and original genres except...
+            <br>
+            The genres with the highest unoriginal have something notable in common, they're the big blockbuster genres. Adventure, fantasy, sci-fi are the genres that are hyped and get people in seats. That leads to another question, what's the money look like?
+          </p>
+        </div>
+        <p>-</p>
         <div class="hint">Click the screen to continue</div>
       </div>
 
-      <!-- Scene 4 -->
-      <div class="scene" data-scene="3">
+      <!-- Box Plot -->
+      <div class="scene" data-scene="0">
+        <p>Revenue Distribution: Original vs. Unoriginal Films</p>
+        <h2>Please Note: The y-axis is log scaled</h2>
         <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="svg4"></svg>
+        <div class="hint">Hover over the box or lines to see details, Click to progress</div>
+      </div>
+
+      <!-- Box Plot Analysis -->
+      <div class="scene intertitle" data-scene="0">
+        <div class="intertitle-frame">
+          <h1>The Answer to the Sentiment</h1>
+          <p>
+            We can see the reason people feel like there are too many unoriginal movies is because those are the ones they are actually paying to see them. People spend money to see the movie, so more money means more people saw it. 
+            Knowing this while comparing the spread of revenue, it is clear movies based on something are more consistent at getting people to watch.
+          </p>
+        </div>
+        <p>-</p>
         <div class="hint">Click the screen to continue</div>
       </div>
 
-      <!-- Scene 5 -->
-      <div class="scene" data-scene="4">
+      <!-- Spinner Setup -->
+      <div class="scene intertitle" data-scene="0">
+        <div class="intertitle-frame">
+          <h1>Try It</h1>
+          <p>
+            To understand just how many original there are, try and spin for an unoriginal one. See how many tries it takes. Or spin to find an orignal movie for you.
+            <br><br>
+            The requirement for movies to have a theater release was removed too, thus the difference to the first pie chart. See just how many unique orignal movies exist.
+          </p>
+        </div>
+        <p>-</p>
+        <div class="hint">Click the screen to continue</div>
+      </div>
+
+      <!-- Spinner -->
+      <div class="scene" data-scene="0">
+        <p>Spin for a Random Movie</p>
+        <h2>Try and spin for a Unoriginal movie, see how long it takes.</h2>
         <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="svg5"></svg>
         <button id="spin-arrow-btn" class="spin-btn">Spin for a Movie ↻</button>
+        <div class="hint">Click the screen to End</div>
+      </div>
+
+      <!-- End -->
+      <div class="scene intertitle" data-scene="0">
+        <div class="intertitle-frame">
+          <h1>That's All Folks!</h1>
+          <p>Thank you!</p>
+        </div>
+        <p>-</p>
         <div class="hint">Click the screen to restart</div>
       </div>
     </div>
