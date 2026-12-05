@@ -666,7 +666,6 @@
   flex: 0 1 auto;
   min-height: 0;
   max-width: 100%;
-  max-height: calc((100% - 12px) / 3);
   width: auto;
   height: auto;
   margin: 0;

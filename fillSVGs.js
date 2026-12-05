@@ -372,7 +372,7 @@ function genreBarFun(data) {
 
 //Box Plot
 function boxPlotFun(data) {
-  const margin = { top: 10, right: 100, bottom: 40, left: 100 };
+  const margin = { top: 5, right: 75, bottom: 10, left: 75 };
   const width  = vbWidth  - margin.left - margin.right;   
   const height = vbHeight - margin.top  - margin.bottom; 
   const svg = svg4.append('g')
