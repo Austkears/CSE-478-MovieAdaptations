@@ -2,6 +2,9 @@
     --gold: #e8b923;
     --screen-glow: rgba(220, 200, 150, 0.35);
     --seat: #050507;
+    /* Cinema screen shape: 1.85 = DCI "flat" (standard theatrical widescreen);
+       2.39 = "scope" (anamorphic). */
+    --screen-ratio: 1.85;
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -95,7 +98,9 @@
     top: 8%;
     left: 50%;
     transform: translateX(-50%);
-    width: min(78vw, 1100px);
+    /* Keep the screen above the seats (bottom 25%): its height may be at most
+       100vh - 8vh (top) - 25vh (seats) - 2vh (gap) = 65vh, so width <= 65vh * ratio. */
+    width: min(92vw, 1500px, calc(65vh * var(--screen-ratio)));
     z-index: 10;
     filter: drop-shadow(0 0 60px var(--screen-glow));
   }
@@ -104,7 +109,7 @@
   .screen {
     position: relative;
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: var(--screen-ratio);
     background: #0b0b0e;
     border-radius: 28px 28px 10px 10px;
     border: 3px solid #2a2620;
@@ -442,7 +447,7 @@
   background:
     radial-gradient(ellipse at center, #14110d 0%, #0a0908 60%, #000 100%);
   color: #f1e6c8;
-  padding: 8% 10%;
+  padding: 5% 10%;
   /* kill the scene's default scale-in for this one? no — keep it, it fits */
 }
 
@@ -501,7 +506,17 @@
   outline: 1px solid rgba(241, 230, 200, 0.18);
   outline-offset: 6px;
   max-width: 82%;
+  /* never taller than the scene: the title stays, a .scroll-text body scrolls */
+  display: flex;
+  flex-direction: column;
+  flex: 0 1 auto;
+  min-height: 0;
+  max-height: 100%;
 }
+
+.intertitle-frame > h1 { flex: none; }
+.intertitle-frame > .scroll-text { flex: 0 1 auto; }
+.scene.intertitle .intertitle-frame:has(> .scroll-text) > h1 { margin-bottom: 0.6em; }
 
 /* corner flourishes */
 .intertitle-frame::before,
@@ -557,43 +572,109 @@
   100% { opacity: 1; filter: brightness(1); }
 }
 
-/* Split THIS scene into two halves */
-.scene[data-scene="1"] {
+/* ================= SCROLLING MULTI-LINE TEXT =================
+   Put .scroll-text on any block of paragraphs that may be taller than the
+   space it gets. It must sit in a box with a bounded height (e.g. a grid row
+   of minmax(0, 1fr)); it then scrolls instead of being clipped by the screen.
+   theater.js toggles .more-above / .more-below to fade the cut-off edges. */
+.scroll-text {
+  position: relative;
+  z-index: 3;                 /* above the intertitle vignette/grain overlays */
+  min-height: 0;
+  max-height: 100%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 0.8em;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(232, 185, 35, 0.45) transparent;
+  --fade-top: 0px;
+  --fade-bottom: 0px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+}
+.scroll-text.more-above { --fade-top: 2.2em; }
+.scroll-text.more-below { --fade-bottom: 2.2em; }
+.scroll-text::-webkit-scrollbar { width: 6px; }
+.scroll-text::-webkit-scrollbar-thumb {
+  background: rgba(232, 185, 35, 0.45);
+  border-radius: 3px;
+}
+.scroll-text p + p { margin-top: 1em; }
+
+/* ================= SPLIT SCENE: TEXT BESIDE A VISUAL =================
+   Title on top, explanation on the left, chart or images on the right, hint
+   at the bottom. To put a chart next to its explanation:
+
+     <div class="scene split">
+       <h1>Title</h1>
+       <div class="scene-text scroll-text"><p>…</p></div>
+       <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="svgN"></svg>
+       <div class="hint">…</div>
+     </div>
+
+   Add "intertitle" to the class list for the silent-film card look.
+   Add "chart-wide" to give the chart 60% of the width, "chart-xl" for 2/3. */
+.scene.split {
   display: grid;
   grid-template-columns: 1fr 1fr;   /* 50/50 split */
-  gap: 0px;
-  align-items: start;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: 4%;
+  align-items: stretch;
+}
+.scene.split.chart-wide { grid-template-columns: 2fr 3fr; }
+.scene.split.chart-xl   { grid-template-columns: 1fr 2fr; }
+.scene.split .scene-text p { line-height: 1.55; }
+.scene.split .scene-text p.note {
+  font-size: 0.75em;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #7a7462;
+}
+
+/* Right column chart: fill the cell; the viewBox keeps its proportions */
+.scene.split > svg {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  max-height: none;
+  align-self: center;
 }
 
 /* Left column */
-.scene[data-scene="1"] .scene-text {
-  font-size: clamp(0.85rem, 1.6vw, 1.25rem);
-  justify-self: center;  /* center the box in the grid */
+.scene.split .scene-text {
+  align-self: center;    /* line up with the chart; still scrolls when too tall */
+  font-size: clamp(0.8rem, 1.2vw, 1.1rem);
   text-align: center;    /* center text inside */
   color: #cfc7ae;
-  max-width: 100%; 
-  line-height: 1.6;
   letter-spacing: 0.5px;
 }
 
-/* Right column: stack images, align right */
-.scene[data-scene="1"] .scene-images {
+/* Right column: stack images, shrink them to fit the row height */
+.scene.split .scene-images {
+  position: relative;
+  z-index: 3;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  gap: 0px;
+  justify-content: flex-start;
+  gap: 6px;
 }
 
 /* Image sizing (only in this scene) */
-.scene[data-scene="1"] .scene-images img {
-  width: 100%;
-  max-width: 400px;
+.scene.split .scene-images img {
+  flex: 0 1 auto;
+  min-height: 0;
+  max-width: 100%;
+  max-height: calc((100% - 12px) / 3);
+  width: auto;
   height: auto;
-  max-height: 210px;
+  margin: 0;
+  object-fit: contain;
   display: block;
 }
 
-.scene[data-scene="1"] h1 {
+.scene.split h1 {
   font-family: 'Impact', 'Arial Black', sans-serif;
   font-size: clamp(1.6rem, 3vw, 2.4rem);
   letter-spacing: 5px;
@@ -611,14 +692,14 @@
   width: 100%;           /* full width so centering is true */
 }
 
-.scene[data-scene="1"] p {
+.scene.split p {
   max-width: 100%; /* Overrides the 70% global limit */
   margin-left: auto; /* Pushes text to the right */
   margin-right: 0;
   text-align: center; /* Or center, depending on preference */
 }
 
-.scene[data-scene="1"] .hint {
+.scene.split .hint {
   grid-column: 1 / -1;      /* span both columns */
   justify-self: center;     /* center the hint box itself (grid) */
   text-align: center;       /* center text inside */
@@ -628,4 +709,18 @@
   right: auto;
   transform: none;          /* kill any translateX centering */
   margin-top: 16px;
+}
+
+/* ================= OPENING QUESTION (SPINNER) ================= */
+.scene.spin-scene { padding: 4% 8% 7%; gap: 6px; }
+.scene.spin-scene h1 {
+  font-size: clamp(1.1rem, 2.3vw, 2.2rem);
+  margin-bottom: 0;
+}
+.scene.spin-scene p { line-height: 1.5; font-size: clamp(0.8rem, 1.2vw, 1.05rem); }
+.scene.spin-scene svg {
+  flex: 1 1 auto;
+  min-height: 0;
+  width: 100%;
+  height: auto;
 }

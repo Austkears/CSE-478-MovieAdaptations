@@ -47,6 +47,15 @@ scenes.forEach((_, i) => {
 });
 const dots = [...dotsWrap.children];
 
+// Scrolling multi-line text: fade the edge(s) that hide more text
+const scrollTexts = [...document.querySelectorAll('.scroll-text')];
+function updateScrollCue(el) {
+  el.classList.toggle('more-above', el.scrollTop > 2);
+  el.classList.toggle('more-below', el.scrollTop + el.clientHeight < el.scrollHeight - 2);
+}
+scrollTexts.forEach(el => el.addEventListener('scroll', () => updateScrollCue(el), { passive: true }));
+window.addEventListener('resize', () => scrollTexts.forEach(updateScrollCue));
+
 function goTo(index) {
   if (index === current) return;
   projectorClick();
@@ -57,6 +66,12 @@ function goTo(index) {
 
   scenes[current].classList.add('active');
   dots[current].classList.add('on');
+
+  // start each scene's scrolling text from the top
+  scenes[current].querySelectorAll('.scroll-text').forEach(el => {
+    el.scrollTop = 0;
+    updateScrollCue(el);
+  });
 
   // subtle screen flash on transition
   screen.animate(

@@ -35,6 +35,16 @@
         <div class="hint">Click the screen to start or use arrow keys to navigate</div>
       </div>
 
+      <!-- Opening question: spin for a random movie -->
+      <div class="scene spin-scene" data-scene="0">
+        <h1>What are the odds you'll see an original?</h1>
+        <p>Spin to draw a random movie. Before it lands, take a guess: how likely is it to be an original story?</p>
+        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="svg5"></svg>
+        <button id="spin-arrow-btn" class="spin-btn">Spin for a Movie ↻</button>
+        <h2>The wheel draws from 1,214 films, including ones that never played in theaters</h2>
+        <div class="hint">Spin, then click the screen to continue</div>
+      </div>
+
       <!-- Define Movies -->
       <div class="scene" data-scene="0">
         <h1>Define Original Movies</h1>
@@ -46,130 +56,120 @@
       </div>
 
       <!-- Showing Proof Page -->
-      <div class="scene intertitle" data-scene="1">
+      <div class="scene intertitle split" data-scene="1">
         <h1>People's View</h1>
 
-        <div class="scene-text">
+        <div class="scene-text scroll-text">
           <p>There's been a sentiment brewing that movies are becoming less original. Arugements are that more movies are based on some source material or are a sequel in someway. The articles to the right are examples of this feeling and idea.</p>
-          <br>
           <p>This story will look at movies, realeased in theaters, over a century to determine why people feel movies are less original and if there is any truth to that.</p>
-          <br>
-          <p>We should first compare the amount of original movies to ones based on works.</p>
+          <p>We'll look at it the way a filmmaker would: is there still room for an original idea, and who will pay for it?</p>
         </div>
 
         <div class="scene-images">
-          <img src="articleImages/article1.png" alt="https://www.newsrecord.org/opinion/opinion-movie-sequels-and-remakes-are-overdone/article_2de6c552-dd91-11ef-8baa-3b6383ce8180.html" style="width: 600px; height: auto; display: block; margin-left: auto; margin-right: 0;">
-          <img src="articleImages/article2.png" alt="https://theridernews.com/31177-2/" style="width: 600px; height: auto; display: block; margin-left: auto; margin-right: 0;">
-          <img src="articleImages/article3.png" alt="https://www.theguardian.com/news/ng-interactive/2025/jul/06/reboots-and-remakes-why-is-hollywood-stuck-on-repeat" style="width: 600px; height: auto; display: block; margin-left: auto; margin-right: 0;">
+          <img src="articleImages/article1.png" alt="https://www.newsrecord.org/opinion/opinion-movie-sequels-and-remakes-are-overdone/article_2de6c552-dd91-11ef-8baa-3b6383ce8180.html">
+          <img src="articleImages/article2.png" alt="https://theridernews.com/31177-2/">
+          <img src="articleImages/article3.png" alt="https://www.theguardian.com/news/ng-interactive/2025/jul/06/reboots-and-remakes-why-is-hollywood-stuck-on-repeat">
         </div>
         <div class="hint">Click the screen to continue</div>
       </div>
 
-      <!-- Pie Chart -->
-      <div class="scene" data-scene="0">
-        <p>Distribution of Original and Unoriginal Films</p>
+      <!-- 1. Supply: share (pie) -->
+      <div class="scene split chart-wide" data-scene="0">
+        <h1>Most films are still original</h1>
+        <div class="scene-text scroll-text">
+          <p>Picture yourself as a filmmaker with an original script. Is there still room for you?</p>
+          <p>Of the 11,405 theatrical releases with box-office records, 7,895, about 7 in 10, are original stories.</p>
+          <p>So the complaint isn't really about how many original films get made.</p>
+        </div>
         <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="svg1"></svg>
         <div class="hint">Hover over the chart to see more, Click to progress</div>
       </div>
-      
 
-      <!-- Pie Analysis -->
-      <div class="scene intertitle" data-scene="0">
-        <div class="intertitle-frame">
-          <h1>Oh... That shows more Orignal movies</h1>
-          <p>
-            So out of all the movies, there are more original movies. That's opposite of what we'd expect given people's opinion... 
-            <br><br> 
-            ...But the sentiment is that the unoriginal movie boom is a recent development, so time should play a factor. Lets view the change over time then!</p>
+      <!-- 2. Supply: counts by decade -->
+      <div class="scene split chart-wide" data-scene="0">
+        <h1>Originals never dried up</h1>
+        <div class="scene-text scroll-text">
+          <p>Every decade from the 1920s to the 2010s released more original films than the one before. The 2010s alone produced 10,516.</p>
+          <p>Through all of it, originals stayed around 4 in 5 of all releases.</p>
+          <p>The 2020s bar covers only January 2020 to September 2023, and those pandemic years cut output for every kind of film.</p>
         </div>
-        <div class="hint">Click the screen to continue</div>
+        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="svg6"></svg>
+        <div class="hint">Hover over the bars to see details, Click to progress</div>
       </div>
 
-      <!-- Timeline -->
-      <div class="scene" data-scene="0">
-        <p>Distribution of Original and Unoriginal Films over Years</p>
+      <!-- 3. Supply: share over time -->
+      <div class="scene split chart-wide" data-scene="0">
+        <h1>The mix shifted only recently</h1>
+        <div class="scene-text scroll-text">
+          <p>For about a century, films based on existing works made up roughly a fifth of releases.</p>
+          <p>That share has risen since 2017, from 22% to 29% in 2022, as studios leaned on familiar titles through the pandemic years.</p>
+          <p>Even so, 2022 brought 640 original films to theaters, more than any year before 2006.</p>
+        </div>
         <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="svg2"></svg>
         <div class="hint">Hover over the dots to see details, Click to progress</div>
       </div>
 
-      <!-- Timeline Analysis -->
-      <div class="scene intertitle" data-scene="0">
-        <div class="intertitle-frame">
-          <h1>That's closer to proof</h1>
-          <p>
-            Around 2015, there has been an increase in movies based on existing works comapared to original movies. The problem is that it still shows that a minority of movies are unoriginal which does not align with the sentiment.
-            Even 1932 has about the same distribution as 2023, so the amount right now is not out of the norm.
-            <br> 
-            Maybe a pattern across the types of films will help determine the apparent disconnect between sentiment and reality. Let's look at how this distribution shifts when we break it down by genre.
-          </p>
+      <!-- 4. Where the big money goes: genre -->
+      <div class="scene split chart-xl" data-scene="0">
+        <h1>Blockbuster genres borrow</h1>
+        <div class="scene-text scroll-text">
+          <p>Adventure, fantasy and science fiction lead the chart: nearly half of these films are adaptations or sequels.</p>
+          <p>These are the effects-heavy genres that fill seats and need the biggest budgets.</p>
+          <p>Comedy, romance and documentary, which cost far less to make, stay mostly original.</p>
         </div>
-        <p>-</p>
-        <div class="hint">Click the screen to continue</div>
-      </div>
-
-      <!-- Genre Bar Graph -->
-      <div class="scene" data-scene="0">
-        <p>Distribution of Original and Unoriginal Films based on Genre</p>
         <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="svg3"></svg>
         <div class="hint">Hover over the bars to see details, Click to progress</div>
       </div>
 
-      <!-- Genre Bar Analysis -->
-      <div class="scene intertitle" data-scene="0">
-        <div class="intertitle-frame">
-          <h1>So genre matters, What now?</h1>
-          <p>
-            It's clear that certain genres have a higher likelyhood to be unoriginal. But there isn't much connection between the unoriginal and original genres except...
-            <br>
-            The genres with the highest unoriginal have something notable in common, they're the big blockbuster genres. Adventure, fantasy, sci-fi are the genres that are hyped and get people in seats. That leads to another question, what's the money look like?
-          </p>
+      <!-- 5. Where the big money goes: budget & box-office tiers -->
+      <div class="scene split chart-xl" data-scene="0">
+        <h1>The bigger the bet, the rarer the original</h1>
+        <div class="scene-text scroll-text">
+          <p>Under $1M, 85% of films are original. At $100&ndash;200M it is 30%, and above $200M only 9%.</p>
+          <p>The top of the box office looks the same: 4% of billion-dollar films are original.</p>
+          <p>In the 2010s, just 7 of every 100 yearly top-10 hits were originals.</p>
         </div>
-        <p>-</p>
-        <div class="hint">Click the screen to continue</div>
+        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="svg7"></svg>
+        <div class="hint">Hover over the bars to see details, Click to progress</div>
       </div>
 
-      <!-- Box Plot -->
-      <div class="scene" data-scene="0">
-        <p>Revenue Distribution: Original vs. Unoriginal Films</p>
-        <h2>Please Note: The y-axis is log scaled</h2>
+      <!-- 6. Revenue spread -->
+      <div class="scene split chart-wide" data-scene="0">
+        <h1>Known stories earn more</h1>
+        <div class="scene-text scroll-text">
+          <p>The typical film based on an existing work grosses about $36M. The typical original grosses about $8M.</p>
+          <p>A familiar title arrives with an audience already waiting. An original has to win one from scratch.</p>
+          <p class="note">Note: the revenue axis is on a log scale.</p>
+        </div>
         <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="svg4"></svg>
         <div class="hint">Hover over the box or lines to see details, Click to progress</div>
       </div>
 
-      <!-- Box Plot Analysis -->
+      <!-- 7. Risk -->
+      <div class="scene split chart-wide" data-scene="0">
+        <h1>Why investors hesitate</h1>
+        <div class="scene-text scroll-text">
+          <p>We can't see inside investors' heads, but the track record gives them reasons.</p>
+          <p>Among films with a budget of $1M or more, 39% of originals gross less than they cost, against 23% of adaptations and sequels.</p>
+          <p>Above $100M, 15% of originals lose money (9% for the others), and only 4% earn five times their budget (18% for the others).</p>
+        </div>
+        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="svg8"></svg>
+        <div class="hint">Hover over the bars to see details, Click to progress</div>
+      </div>
+
+      <!-- 8. Creator takeaway -->
       <div class="scene intertitle" data-scene="0">
         <div class="intertitle-frame">
-          <h1>The Answer to the Sentiment</h1>
-          <p>
-            We can see the reason people feel like there are too many unoriginal movies is because those are the ones they are actually paying to see them. People spend money to see the movie, so more money means more people saw it. 
-            Knowing this while comparing the spread of revenue, it is clear movies based on something are more consistent at getting people to watch.
-          </p>
+          <h1>What it means for creators</h1>
+          <div class="scroll-text">
+            <p>Original films never went away. They are most of what reaches theaters, and their numbers grew for a century.</p>
+            <p>What they rarely get is the biggest checks. With higher odds of losing money and fewer runaway hits, a $200M original looks like the riskier bet to the people paying for it.</p>
+            <p>So it isn't that there are fewer originals. They're mostly made on smaller budgets (under $10M, three in four films are still original), while the big releases everyone notices are mostly sequels and adaptations.</p>
+            <p>That's why the wheel at the start lands on an original more than 4 times in 5, even though the films everyone talks about are mostly sequels and adaptations.</p>
+          </div>
         </div>
         <p>-</p>
         <div class="hint">Click the screen to continue</div>
-      </div>
-
-      <!-- Spinner Setup -->
-      <div class="scene intertitle" data-scene="0">
-        <div class="intertitle-frame">
-          <h1>Try It</h1>
-          <p>
-            To understand just how many original there are, try and spin for an unoriginal one. See how many tries it takes. Or spin to find an orignal movie for you.
-            <br><br>
-            The requirement for movies to have a theater release was removed too, thus the difference to the first pie chart. See just how many unique orignal movies exist.
-          </p>
-        </div>
-        <p>-</p>
-        <div class="hint">Click the screen to continue</div>
-      </div>
-
-      <!-- Spinner -->
-      <div class="scene" data-scene="0">
-        <p>Spin for a Random Movie</p>
-        <h2>Try and spin for a Unoriginal movie, see how long it takes.</h2>
-        <svg viewBox="0 0 400 200" preserveAspectRatio="xMidYMid meet" id="svg5"></svg>
-        <button id="spin-arrow-btn" class="spin-btn">Spin for a Movie ↻</button>
-        <div class="hint">Click the screen to End</div>
       </div>
 
       <!-- End -->
@@ -214,5 +214,6 @@
 
 <script src="theater.js"></script>
 <script src="fillSVGs.js"></script>
+<script src="findings.js"></script>
 </body>
 </html>

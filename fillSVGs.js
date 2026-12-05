@@ -28,6 +28,7 @@ d3.csv('dataset.csv').then(data => {
     timeLineFun(data);
     genreBarFun(data);
     boxPlotFun(data);
+    findingsCharts(data);   // findings.js: supply, scale tiers, risk
 });
 
 //Pie chart with mouse hover effects
@@ -573,7 +574,22 @@ function boxPlotFun(data) {
 }
 
 
-let arrow, movieLength, infoImg, infoGroups, gPoster; // for the spinning arrow, poster, and info 
+let arrow, movieLength, infoImg, infoGroups, gPoster; // for the spinning arrow, poster, and info
+let spinSlices, spinArc, spinLabels, spinCaption, sharesRevealed = false; // hidden real shares
+
+// After the first spin: sweep the real slices in clockwise, then show the shares
+function revealSpinnerShares() {
+  if (sharesRevealed || !spinSlices) return;
+  sharesRevealed = true;
+  spinSlices.style("visibility", "visible").transition().duration(1800).ease(d3.easeCubicInOut)
+    .attrTween("d", d => t => {
+      const sweep = t * 2 * Math.PI;
+      const end = Math.max(d.startAngle, Math.min(d.endAngle, sweep));
+      return spinArc({ ...d, endAngle: end });
+    });
+  spinLabels.transition().delay(1600).duration(800).style("opacity", 1);
+  spinCaption.transition().delay(1600).duration(800).style("opacity", 1);
+}
 //Spinner
 d3.csv('Posters.csv').then(data => {
     const scaffold = [
@@ -608,16 +624,54 @@ d3.csv('Posters.csv').then(data => {
         .attr("class", "pie-group")
         .attr("transform", `translate(${margin.left}, ${margin.top})`);  // ← the center of your 400×200 viewBox
 
-    gPoster.selectAll("path")
+    // The wheel starts as a plain gray disc so the viewer can guess first;
+    // revealSpinnerShares() draws the real slices after the first spin.
+    gPoster.append("circle")
+        .attr("class", "spin-base")
+        .attr("r", radius)
+        .attr("fill", "#4a463e")
+        .attr("stroke", "black")
+        .attr("stroke-width", 1)
+        .style("pointer-events", "none");
+
+    spinSlices = gPoster.selectAll("path.spin-slice")
         .data(pieData)
         .enter()
         .append("path")
-        .attr('class', function (d) { return `pie${d.data.basedOn}2` })
+        .attr('class', function (d) { return `spin-slice pie${d.data.basedOn}2` })
         .attr("stroke", "black")
         .attr("stroke-width", 1)
-        .attr("d", arc)
+        .attr("d", d => arc({ ...d, endAngle: d.startAngle }))   // zero width until revealed
         .attr("fill", (d, i) => color(i))
+        .style("visibility", "hidden")   // no borders either: they would give the answer away
         .style("pointer-events", "none");
+    spinArc = arc;
+
+    // share labels, hidden until revealed
+    const total = d3.sum(dataValues, d => d.count);
+    const labelArc = d3.arc().innerRadius(radius * 0.55).outerRadius(radius * 0.55);
+    spinLabels = gPoster.selectAll("text.spin-share")
+        .data(pieData)
+        .enter()
+        .append("text")
+        .attr("class", "spin-share")
+        .attr("transform", d => `translate(${labelArc.centroid(d)})`)
+        .attr("text-anchor", "middle")
+        .attr("dy", "0.35em")
+        .style("font", "bold 11px system-ui, sans-serif")
+        .style("fill", "#0b0b0e")
+        .style("pointer-events", "none")
+        .style("opacity", 0)
+        .text(d => d3.format(".0%")(d.data.count / total));
+    spinCaption = gPoster.append("text")
+        .attr("class", "spin-caption")
+        .attr("y", radius + 14)
+        .attr("text-anchor", "middle")
+        .style("font", "8px system-ui, sans-serif")
+        .style("fill", "#f5e9c9")
+        .style("pointer-events", "none")
+        .style("opacity", 0)
+        .text(`${d3.format(".0%")(counts.get("FALSE") / total)} original · ${d3.format(".0%")(counts.get("TRUE") / total)} based on a work`);
 
     arrow = gPoster.append("g")
     .attr("class", "pie-arrow")
@@ -680,6 +734,7 @@ d3.csv('Posters.csv').then(data => {
     const blockTop = -imgH / 3;
 
     const infoLines = [
+        { label: "Type:",     key: "type" },
         { label: "Title:",    key: "title" },
         { label: "Genre:",    key: "genres" },
         { label: "Released:", key: "year" },
@@ -702,7 +757,7 @@ d3.csv('Posters.csv').then(data => {
 
     infoGroups.append("text")
         .attr("class", "info-value")
-        .attr("dx", d => d.label.length * 4.25 )   // rough label-width offset
+        .attr("dx", 44)   // fixed value column, clear of the widest label ("Released:")
         .style("font", "8px system-ui, sans-serif")
         .style("pointer-events", "none")
         .style("fill", "#f5e9c9");
@@ -719,6 +774,7 @@ function renderMovie(movie) {
       .on("end", () => {
             // text values
             const values = {
+                type:   row.Original === "TRUE" ? "Original" : "Based on a work",
                 title:  row.title    ?? "—",
                 genres: row.genres ? row.genres.split(',').slice(0, 2).map(g => g.trim()).join(', ') : "—",
                 year:   row.release_date     ?? "—",
@@ -769,6 +825,7 @@ spinBtn.on("click", (event) => {
       currentAngle = (currentAngle + spinAmount) % 360;
       arrow.attr("transform", `rotate(${currentAngle})`);
       spinBtn.property("disabled", false);
+      revealSpinnerShares();
     });;
 });
 
